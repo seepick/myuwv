@@ -2,7 +2,19 @@
 
 UWV practice playground with Java17&amp;co.
 
+# Todos
+
+* [ ] Java 17 news
+* [ ] GitHub actions (tests)
+* [ ] Lombok (Java 17 intersection?)
+* [ ] Simple ReST endpoints
+* [ ] Karate: API tests (Gherkin)
+* [ ] Persistence (Oracle, H2) + Tests
+* [ ] Message Queue + Tests
+
 ## Techstack
+
+### Required
 
 * Java 17
 * Spring Boot
@@ -11,10 +23,19 @@ UWV practice playground with Java17&amp;co.
 * Oracle 19
 * MQ
 * JUnit ([Howto](https://docs.junit.org/current/user-guide/))
-* Karate
+* [Karate](https://karatelabs.github.io/karate/)
 
-Build and deploy:
+### Additional
+
+* Lombok
+* RabbitMQ
+* Testcontainer
+* H2
+* SpringBoot Devtools
+
+### Build and deploy
 
 * Tomcat deployments
 * Azure build pipeline (future migrating to github actions)
 * OpenAPI? ...not sure...
+

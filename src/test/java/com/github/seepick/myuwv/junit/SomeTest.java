@@ -1,4 +1,4 @@
-package com.github.seepick.myuwv;
+package com.github.seepick.myuwv.junit;
 
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
