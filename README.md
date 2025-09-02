@@ -12,6 +12,13 @@ UWV practice playground with Java17&amp;co.
 * [ ] Persistence (Oracle, H2) + Tests
 * [ ] Message Queue + Tests
 
+Additional:
+
+* [x] Logback
+* [ ] Maven dependency version checker
+* [ ] Static code analysis
+* [ ] Test coverage
+
 ## Techstack
 
 ### Required
@@ -27,7 +34,7 @@ UWV practice playground with Java17&amp;co.
 
 ### Additional
 
-* Lombok
+* [Lombok](https://projectlombok.org/features/)
 * RabbitMQ
 * Testcontainer
 * H2
