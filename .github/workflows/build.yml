@@ -1,0 +1,21 @@
+# See https://github.com/actions/starter-workflows/blob/main/ci/maven.yml
+# and https://github.com/actions/setup-java
+name: Java CI with Maven
+on:
+  push:
+    branches:
+      - main
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+      - name: Setup JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'corretto'
+          cache: maven
+      - name: Build with Maven
+        run: mvn -B package

@@ -1,23 +1,6 @@
 # MyUWV
 
-UWV practice playground with Java17&amp;co.
-
-# Todos
-
-* [ ] Java 17 news
-* [ ] GitHub actions (tests)
-* [ ] Lombok (Java 17 intersection?)
-* [ ] Simple ReST endpoints
-* [ ] Karate: API tests (Gherkin)
-* [ ] Persistence (Oracle, H2) + Tests
-* [ ] Message Queue + Tests
-
-Additional:
-
-* [x] Logback
-* [ ] Maven dependency version checker
-* [ ] Static code analysis
-* [ ] Test coverage
+UWV practice playground with Java 17 and more.
 
 ## Techstack
 
@@ -39,10 +22,15 @@ Additional:
 * Testcontainer
 * H2
 * SpringBoot Devtools
+* [AssertJ](https://assertj.github.io/doc/)
 
 ### Build and deploy
 
 * Tomcat deployments
 * Azure build pipeline (future migrating to github actions)
 * OpenAPI? ...not sure...
+
+## Out of Scope
+
+* DB migration (liquibase, flyway)
 

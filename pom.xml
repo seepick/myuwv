@@ -11,6 +11,7 @@
     <!-- override from parent -->
     <developers/>
     <licenses/>
+    <scm/>
 
     <groupId>com.github.seepick</groupId>
     <artifactId>myuwv</artifactId>
@@ -46,11 +47,11 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-amqp</artifactId>
         </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-tomcat</artifactId>
-            <scope>provided</scope>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>org.springframework.boot</groupId>-->
+<!--            <artifactId>spring-boot-starter-tomcat</artifactId>-->
+<!--            <scope>provided</scope>-->
+<!--        </dependency>-->
 
         <dependency>
             <groupId>org.projectlombok</groupId>
@@ -132,15 +133,14 @@
         </dependency>
         <dependency>
             <groupId>io.karatelabs</groupId>
-            <artifactId>karate-core</artifactId>
+            <artifactId>karate-junit5</artifactId>
             <version>1.5.1</version>
-            <!--      <classifier>all</classifier>-->
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>io.karatelabs</groupId>
-            <artifactId>karate-junit5</artifactId>
-            <version>1.5.1</version>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <version>3.27.4</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
@@ -172,6 +172,10 @@
                     </excludes>
                 </configuration>
             </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+            </plugin>
         </plugins>
 
         <pluginManagement>
@@ -181,6 +185,11 @@
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
                     <version>3.8.1</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>3.5.3</version>
                 </plugin>
             </plugins>
         </pluginManagement>
@@ -195,4 +204,14 @@
             </testResource>
         </testResources>
     </build>
+
+    <reporting>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-report-plugin</artifactId>
+                <version>3.5.3</version>
+            </plugin>
+        </plugins>
+    </reporting>
 </project>
