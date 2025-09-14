@@ -20,7 +20,7 @@ class MyUwvApplicationTests {
 
 	@Test
 	// @DisabledIf("isProfileActive")
-	void contextLoads() {
+	void givenDockerIsRunning_whenStartupAppContext_thenApplicationStartsUpSuccessfully() {
 	}
 
 }

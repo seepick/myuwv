@@ -1,4 +1,4 @@
-package com.github.seepick.myuwv;
+package com.github.seepick.myuwv.lombok;
 
 import lombok.Getter;
 import lombok.extern.java.Log;

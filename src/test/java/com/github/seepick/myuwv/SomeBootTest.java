@@ -24,7 +24,7 @@ public class SomeBootTest {
     private TestRestTemplate restTemplate;
 
     @Test
-    void greetingShouldReturnDefaultMessage() throws Exception {
+    void whenRequestingPingEndpoint_thenReturnOkAndPongMessage() throws Exception {
         String url = "http://localhost:" + port + "/ping";
         val response = restTemplate.exchange(new RequestEntity<String>(HttpMethod.GET, new URI(url)), String.class);
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);

@@ -3,16 +3,18 @@ package com.github.seepick.myuwv.junit;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class SomeTest {
+
     @Test
-    public void foo() {
+    public void givenPreparation_whenExecution_thenExpectation() {
         System.out.println("Test running");
-        assertEquals(42, 21 + 21);
+        assertThat(21 + 21).isEqualTo(42);
     }
+
     @Test
     @Disabled("for demonstration purposes")
-    public void bar() {
+    public void ignoredTestMethod() {
     }
 }
