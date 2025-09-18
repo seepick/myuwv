@@ -1,4 +1,4 @@
-package com.github.seepick.myuwv.java17;
+package com.github.seepick.myuwv.javaNews;
 
 public class Compiler {
     static void better_NPE_messages() {

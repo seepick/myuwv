@@ -18,6 +18,7 @@ UWV practice playground with Java 17 and more.
 ### Additional
 
 * [Lombok](https://projectlombok.org/features/)
+* Guava
 * RabbitMQ
 * Testcontainer
 * H2

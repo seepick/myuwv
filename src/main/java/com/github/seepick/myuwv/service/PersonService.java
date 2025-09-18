@@ -1,7 +1,10 @@
 package com.github.seepick.myuwv.service;
 
+import com.github.seepick.myuwv.model.Person;
+import com.github.seepick.myuwv.model.PersonDbo;
 import com.github.seepick.myuwv.model.PersonDto;
-import com.github.seepick.myuwv.repository.PersonDboRepository;
+import com.github.seepick.myuwv.model.PersonUtil;
+import com.github.seepick.myuwv.persistence.PersonDboRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -15,9 +18,12 @@ public class PersonService {
         this.repository = repository;
     }
 
-    public List<PersonDto> findAll() {
+    public List<Person> findAll() {
+        if(true) {
+            throw new PersonInvalidException("artificial throw");
+        }
         return repository.findAll().stream()
-                .map(person -> new PersonDto(person.getId(), person.getName(), person.getAge()))
+                .map(PersonUtil::dboToDomain)
                 .toList();
     }
 }

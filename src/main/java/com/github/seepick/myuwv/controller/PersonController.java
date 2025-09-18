@@ -1,6 +1,7 @@
 package com.github.seepick.myuwv.controller;
 
 import com.github.seepick.myuwv.model.PersonDto;
+import com.github.seepick.myuwv.model.PersonUtil;
 import com.github.seepick.myuwv.service.PersonService;
 import lombok.extern.java.Log;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,6 +47,6 @@ public class PersonController {
     @GetMapping("/repo")
     public List<PersonDto> getAllFromRepo() {
         log.info("GET /persons/repo");
-        return service.findAll();
+        return service.findAll().stream().map(PersonUtil::domainToDto).toList();
     }
 }

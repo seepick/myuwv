@@ -21,6 +21,11 @@ class KarateTests {
         return run("controller/person.feature");
     }
 
+    @Karate.Test
+    Karate controllerError() {
+        return run("controller/error.feature");
+    }
+
     private Karate run(String relativePath) {
         return Karate.run("classpath:com/github/seepick/myuwv/" + relativePath);
     }

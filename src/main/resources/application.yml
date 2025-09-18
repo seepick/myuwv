@@ -1,3 +1,9 @@
 spring:
   application:
     name: MyUWV
+
+#server:
+#  error:
+#    path: /error
+#  whitelabel:
+#    enabled: false

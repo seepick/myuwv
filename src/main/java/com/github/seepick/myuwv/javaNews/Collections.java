@@ -1,4 +1,4 @@
-package com.github.seepick.myuwv.java17;
+package com.github.seepick.myuwv.javaNews;
 
 import java.util.Arrays;
 import java.util.List;
