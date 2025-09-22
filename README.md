@@ -23,7 +23,7 @@ UWV practice playground with Java 17 and more.
 * Testcontainer
 * H2
 * SpringBoot Devtools
-* [AssertJ](https://assertj.github.io/doc/)
+* [AssertJ](https://assertj.github.io/doc/) ... hamcrest might be better!?!
 
 ### Build and deploy
 

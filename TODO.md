@@ -17,7 +17,6 @@
 * [ ] Simple ReST endpoints
     * https://www.index.dev/blog/build-rest-api-java-spring-boot
 * [ ] custom error handling (custom TXT/HTML response, use templates, check accept-header)
-* [ ] Message Queue (RabbitMQ) + Tests
 * [ ] activate test-only controllers, so karate tests can manipulate DB state (hidden endpoints)
 
 ## Additional

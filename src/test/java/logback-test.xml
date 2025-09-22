@@ -7,7 +7,7 @@
         </encoder>
     </appender>
 
-    <!--    <logger name="xx" level="DEBUG" />-->
+    <logger name="com.github.seepick" level="DEBUG" />
 
     <root level="WARN">
         <appender-ref ref="STDOUT" />
