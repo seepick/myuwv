@@ -1,11 +1,11 @@
-package com.github.seepick.myuwv.junit;
+package com.github.seepick.myuwv.testPlayground;
 
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-public class SomeTest {
+public class SomeJunitTest {
 
     @Test
     public void givenPreparation_whenExecution_thenExpectation() {

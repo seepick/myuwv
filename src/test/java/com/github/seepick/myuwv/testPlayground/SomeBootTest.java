@@ -1,4 +1,4 @@
-package com.github.seepick.myuwv;
+package com.github.seepick.myuwv.testPlayground;
 
 import lombok.val;
 import org.junit.jupiter.api.Test;

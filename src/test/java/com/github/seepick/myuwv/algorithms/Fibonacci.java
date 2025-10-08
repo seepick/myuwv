@@ -24,9 +24,9 @@ class FibonacciCalculator {
         if (request == 1 || request == 0) {
             return request;
         }
-        int previousResult = 0;
-        int result = 1;
-        for (int i = 2; i <= request; i++) {
+        int previousResult = 1;
+        int result = 0;
+        for (int i = 1; i <= request; i++) {
             int temp = previousResult + result;
             previousResult = result;
             result = temp;
@@ -61,15 +61,15 @@ class FibonacciTest {
 
     @ParameterizedTest
     @MethodSource("provideFibonacciRequestAndResult")
-//    @CsvSource({"0,0", "1,1", "2,1", "3,2", "4,3", "5,5", "6,8", "7,13", "8,21", "9,34", "10,55"})
-    void testFibonacciRecursive(int request, int expected) {
-        assertThat(calculateRecursively(request)).isEqualTo(expected);
+    void testFibonacciIterative(int request, int expected) {
+        assertThat(calculateIteratively(request)).isEqualTo(expected);
     }
 
     @ParameterizedTest
     @MethodSource("provideFibonacciRequestAndResult")
-    void testFibonacciIterative(int request, int expected) {
-        assertThat(calculateIteratively(request)).isEqualTo(expected);
+//    @CsvSource({"0,0", "1,1", "2,1", "3,2", "4,3", "5,5", "6,8", "7,13", "8,21", "9,34", "10,55"})
+    void testFibonacciRecursive(int request, int expected) {
+        assertThat(calculateRecursively(request)).isEqualTo(expected);
     }
 
     @ParameterizedTest

@@ -9,11 +9,14 @@ UWV practice playground with Java 17 and more.
 * Java 17
 * Spring Boot
 * Maven
-* Hibernate/JPA
+* Hibernate/JPA; liquibase
 * Oracle 19
 * MQ
 * JUnit ([Howto](https://docs.junit.org/current/user-guide/))
 * [Karate](https://karatelabs.github.io/karate/)
+  * for testers their integration tests only, but good to be able to read/understand them
+* WireMock
+* reactive programing
 
 ### Additional
 
@@ -28,10 +31,5 @@ UWV practice playground with Java 17 and more.
 ### Build and deploy
 
 * Tomcat deployments
-* Azure build pipeline (future migrating to github actions)
+* Azure build pipeline (future migrating to GitHub actions)
 * OpenAPI? ...not sure...
-
-## Out of Scope
-
-* DB migration (liquibase, flyway)
-

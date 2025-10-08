@@ -1,21 +1,22 @@
 package com.github.seepick.myuwv.controller;
 
+import com.github.seepick.myuwv.model.NewPersonRequest;
+import com.github.seepick.myuwv.model.NewPersonRequestDto;
 import com.github.seepick.myuwv.model.PersonDto;
 import com.github.seepick.myuwv.model.PersonUtil;
 import com.github.seepick.myuwv.service.PersonService;
+import com.github.seepick.myuwv.service.PersonServiceImpl;
 import lombok.extern.java.Log;
+import lombok.val;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
 @RestController
-@RequestMapping(value = "/persons", produces = "application/json")
+@RequestMapping(value = "/person", produces = "application/json")
 @Log
 public class PersonController {
 
@@ -33,20 +34,21 @@ public class PersonController {
 
     @GetMapping
     public List<PersonDto> getAll() {
-        log.info("GET /persons");
-        return persons;
+        log.info("GET /person");
+        return service.findAll().stream().map(PersonUtil::domainToDto).toList();
     }
 
     @GetMapping("/{id}")
-    public Optional<PersonDto> getSingle(@PathVariable("id") long searchIdParam) {
-        log.info("GET /persons/{id}");
+    public Optional<PersonDto> getSingle(@PathVariable("id") long personSearchId) {
+        log.info("GET /person/{id}");
         // TODO boot smart enough to produce 404 if optional.absent?
-        return persons.stream().filter(p -> p.id() == searchIdParam).findFirst();
+        return service.findPersonById(personSearchId).map(PersonUtil::domainToDto);
     }
 
-    @GetMapping("/repo")
-    public List<PersonDto> getAllFromRepo() {
-        log.info("GET /persons/repo");
-        return service.findAll().stream().map(PersonUtil::domainToDto).toList();
+    @PostMapping
+    public PersonDto create(NewPersonRequestDto request) {
+        log.info("POST /person");
+        val person = service.create(new NewPersonRequest(request.name(), request.age()));
+        return PersonUtil.domainToDto(person);
     }
 }

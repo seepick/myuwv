@@ -1,14 +1,13 @@
 package com.github.seepick.myuwv;
 
+import com.github.seepick.myuwv.testInfra.TestcontainersConfig;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
-import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit.jupiter.EnabledIf;
 
 // requires docker to already run locally
-@Import(TestcontainersConfiguration.class)
+@Import(TestcontainersConfig.class)
 @SpringBootTest
 // ./mvnw test -Dspring.profiles.active=docker
 @EnabledIfSystemProperty(named = "spring.profiles.active", matches = "docker")

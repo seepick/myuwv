@@ -1,5 +1,9 @@
 # Todos
 
+* [ ] liquibase
+* [ ] wiremock
+* [ ] use https://mapstruct.org/ + lombok-mapstruct-binding
+* [ ] improve karate tests; more complex; read from classpath; use from responses, json matching
 * [ ] WIP ... java 17 news
     * date-time API (now up to level of yoda?!)
     * functional (interfaces from SDK); Predicate.not, consumer, provider, ...
@@ -21,7 +25,7 @@
 
 ## Additional
 
-* [ ] spring reactive programing
+* [ ] spring reactive programing (Mono)
 * [ ] Maven dependency version checker
 * [ ] Static code analysis
 * [ ] Test coverage

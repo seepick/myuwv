@@ -1,5 +1,6 @@
-package com.github.seepick.myuwv;
+package com.github.seepick.myuwv.testPlayground;
 
+import com.github.seepick.myuwv.testInfra.TestcontainersConfig;
 import com.github.seepick.myuwv.mq.MqConfig;
 import com.github.seepick.myuwv.mq.Receiver;
 import lombok.val;
@@ -14,11 +15,10 @@ import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-
 @SpringBootTest
-@Import(TestcontainersConfiguration.class)
+@Import(TestcontainersConfig.class)
 @EnabledIfSystemProperty(named = "spring.profiles.active", matches = "docker")
-public class MqTest {
+public class SomeMqTest {
 
     @Autowired
     private RabbitTemplate rabbitTemplate;
