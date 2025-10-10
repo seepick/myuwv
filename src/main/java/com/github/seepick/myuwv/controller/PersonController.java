@@ -5,15 +5,17 @@ import com.github.seepick.myuwv.model.NewPersonRequestDto;
 import com.github.seepick.myuwv.model.PersonDto;
 import com.github.seepick.myuwv.model.PersonUtil;
 import com.github.seepick.myuwv.service.PersonService;
-import com.github.seepick.myuwv.service.PersonServiceImpl;
 import lombok.extern.java.Log;
 import lombok.val;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Function;
+import java.util.function.Supplier;
 
 @RestController
 @RequestMapping(value = "/person", produces = "application/json")
@@ -39,10 +41,17 @@ public class PersonController {
     }
 
     @GetMapping("/{id}")
-    public Optional<PersonDto> getSingle(@PathVariable("id") long personSearchId) {
+    public ResponseEntity<PersonDto> getSingle(@PathVariable("id") long personSearchId) {
         log.info("GET /person/{id}");
-        // TODO boot smart enough to produce 404 if optional.absent?
-        return service.findPersonById(personSearchId).map(PersonUtil::domainToDto);
+        Optional<PersonDto> person = service.findPersonById(personSearchId).map(PersonUtil::domainToDto);
+        return fold(person, p -> ResponseEntity.ok(p), () -> ResponseEntity.notFound().build());
+    }
+
+    private static <IN> ResponseEntity<IN> fold(Optional<IN> maybeIn, Function<IN, ResponseEntity<IN>> transformIfPresent, Supplier<ResponseEntity<IN>> supplierIfAbsent) {
+        if (maybeIn.isPresent()) {
+            return transformIfPresent.apply(maybeIn.get());
+        }
+        return supplierIfAbsent.get();
     }
 
     @PostMapping

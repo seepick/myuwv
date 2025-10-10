@@ -13,8 +13,7 @@ UWV practice playground with Java 17 and more.
 * Oracle 19
 * MQ
 * JUnit ([Howto](https://docs.junit.org/current/user-guide/))
-* [Karate](https://karatelabs.github.io/karate/)
-  * for testers their integration tests only, but good to be able to read/understand them
+* [Karate](https://karatelabs.github.io/karate/) ([help](https://github.com/Sdaas/hello-karate/))
 * WireMock
 * reactive programing
 

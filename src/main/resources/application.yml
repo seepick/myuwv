@@ -2,7 +2,9 @@ spring:
   application:
     name: MyUWV
 
-#server:
+
+  jpa:
+    open-in-view: false
 #  error:
 #    path: /error
 #  whitelabel:
