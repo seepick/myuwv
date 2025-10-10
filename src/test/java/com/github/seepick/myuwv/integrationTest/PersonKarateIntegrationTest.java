@@ -11,6 +11,7 @@ import org.springframework.test.annotation.DirtiesContext;
         webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT,
         classes = {MyUwvApplication.class}
 )
+@DirtiesContext
 @Log
 public class PersonKarateIntegrationTest {
 

@@ -4,8 +4,10 @@ import com.github.seepick.myuwv.MyUwvApplication;
 import com.github.seepick.myuwv.testInfra.KarateUtil;
 import com.intuit.karate.junit5.Karate;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.annotation.DirtiesContext;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT, classes = {MyUwvApplication.class})
+@DirtiesContext
 class SomeKarateTest {
 
     // mvn test -Dtest=SomeKarateTest#sampleTest
