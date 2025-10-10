@@ -3,7 +3,7 @@ function fn() {
     karate.configure('readTimeout', 5000);
 
     var config = {
-        baseUrl : 'http://localhost:8080',
+        baseUrl : 'http://localhost:8090',
         globalVal: 'globalValValue'
     };
 

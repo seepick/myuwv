@@ -2,10 +2,11 @@ spring:
   application:
     name: MyUWV
 
-
   jpa:
     open-in-view: false
 #  error:
 #    path: /error
 #  whitelabel:
 #    enabled: false
+server:
+  port: 8090

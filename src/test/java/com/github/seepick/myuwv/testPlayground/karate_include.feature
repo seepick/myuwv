@@ -12,8 +12,3 @@ Feature: the personId is expected to be set as a call arg
 #    * def time = responseCookies.time.value
 #    * def xxx = response
 
-  Scenario:
-    # in-line js function
-    * def quack = function() { karate.log('quack!') }
-    #* def greet = read('greet.js')
-    #* def login = read('login.feature')

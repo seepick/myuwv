@@ -54,8 +54,8 @@ public class PersonController {
         return supplierIfAbsent.get();
     }
 
-    @PostMapping
-    public PersonDto create(NewPersonRequestDto request) {
+    @PostMapping(consumes = "application/json")
+    public PersonDto create(@RequestBody NewPersonRequestDto request) {
         log.info("POST /person");
         val person = service.create(new NewPersonRequest(request.name(), request.age()));
         return PersonUtil.domainToDto(person);

@@ -23,12 +23,16 @@ Feature: This is a name for the tests in this feature file
     #    * def res = result.response
     * print 'result:', result
 
+  Scenario: include function
+    * call read('karate_def.feature')
+    # invoke inline JS function
+    * quack()
+
+
   Scenario: Call java
     * def Util = Java.type('com.github.seepick.myuwv.testPlayground.KarateTestUtil')
     * def result = Util.sayHelloJava()
     * print result
-    # invoke inline JS function
-    * quack()
 
   Scenario: Java interop
     # see: https://github.com/karatelabs/karate?tab=readme-ov-file#commonly-needed-utilities
