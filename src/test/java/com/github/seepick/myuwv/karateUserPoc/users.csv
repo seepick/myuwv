@@ -1,0 +1,6 @@
+username | office    | roles           | token
+---------+-----------+-----------------+--------
+bra001   | Amsterdam | admin           | token01
+bra002   | Amsterdam | admin, employee | token02
+bra003   | Amsterdam | client          | token03
+bra004   | Utrecht   | admin, employee | token04

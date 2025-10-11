@@ -1,6 +1,6 @@
 package com.github.seepick.myuwv.karateUserPoc;
 
-public enum UserOffice {
+public enum Office {
     Amsterdam,
     Utrecht,
     Rotterdam

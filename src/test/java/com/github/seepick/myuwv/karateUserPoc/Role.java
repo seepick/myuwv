@@ -1,6 +1,6 @@
 package com.github.seepick.myuwv.karateUserPoc;
 
-public enum UserRole {
+public enum Role {
     Client,
     Employee,
     Admin

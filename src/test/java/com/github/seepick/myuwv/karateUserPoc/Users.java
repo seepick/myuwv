@@ -8,23 +8,18 @@ import java.util.stream.Stream;
 
 public class Users {
 
-    private static final List<User> users = Arrays.asList(
-            new User("token1", List.of(UserRole.Admin), UserOffice.Amsterdam),
-            new User("token2", List.of(UserRole.Admin, UserRole.Employee), UserOffice.Amsterdam),
-            new User("token3", List.of(UserRole.Client), UserOffice.Amsterdam),
-            new User("token4", List.of(UserRole.Admin, UserRole.Employee), UserOffice.Utrecht)
-    );
+    private static final List<User> users = CsvReader.readUsersFromCsv();
 
-    public static UserSearch get() {
+    public static UserSearch find() {
         return new UserSearch();
     }
 
     public static class UserSearch {
-        private UserOffice office = null;
-        private UserRole role = null;
+        private Office office = null;
+        private Role role = null;
 
         public UserSearch withOffice(String officeLabel) {
-            val found = Arrays.stream(UserOffice.values()).filter(o -> o.name().equalsIgnoreCase(officeLabel)).findFirst();
+            val found = Arrays.stream(Office.values()).filter(o -> o.name().equalsIgnoreCase(officeLabel)).findFirst();
             if (found.isEmpty()) {
                 throw new IllegalArgumentException("Couldn't find office: [" + officeLabel + "]");
             }
@@ -33,7 +28,7 @@ public class Users {
         }
 
         public UserSearch withRole(String roleLabel) {
-            val found = Arrays.stream(UserRole.values()).filter(o -> o.name().equalsIgnoreCase(roleLabel)).findFirst();
+            val found = Arrays.stream(Role.values()).filter(o -> o.name().equalsIgnoreCase(roleLabel)).findFirst();
             if (found.isEmpty()) {
                 throw new IllegalArgumentException("Couldn't find role: [" + roleLabel + "]");
             }
@@ -42,20 +37,20 @@ public class Users {
         }
 
         public UserSearch withOtherOfficeThan(User user) {
-            office = Arrays.stream(UserOffice.values()).filter(o -> o != user.office()).findFirst().get();
+            office = Arrays.stream(Office.values()).filter(o -> o != user.office()).findFirst().get();
             return this;
         }
 
-        public User end() {
+        public User get() {
             Stream<User> stream = users.stream();
-            if(office != null) {
+            if (office != null) {
                 stream = stream.filter(p -> p.office() == office);
             }
-            if(role != null) {
+            if (role != null) {
                 stream = stream.filter(p -> p.roles().contains(role));
             }
             val found = stream.findFirst(); // TODO better random user, to not rely on incidental (non-specified) specifics
-            if(found.isEmpty()) {
+            if (found.isEmpty()) {
                 throw new IllegalArgumentException("Couldn't find any user with given criteria: " + office + " / " + role);
             }
             return found.get();
